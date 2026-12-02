@@ -37,9 +37,8 @@ class ActiveWindowOCRText:
             cv2.putText(warmup_img, "Warmup", (10, 150),cv2.FONT_HERSHEY_SIMPLEX, 2.0, (0, 0, 0), 3)
             _ = reader(warmup_img)
             del warmup_img
-            #print("[OCRText] Warmup completed")
         except Exception:
-            #logger.exception("[OCRText] Warmup failed")
+            logger.exception("[OCRText] Warmup failed")
             raise
             
 
@@ -214,7 +213,6 @@ class ActiveWindowOCRText:
         if self.use_directml():
             import onnxruntime as ort
             providers = ort.get_available_providers()
-            print(f"[OCRText] Available providers: {providers}")
             if "DmlExecutionProvider" in providers:
                 try:
                     self._reader_cache = RapidOCR(params={"EngineConfig.onnxruntime.use_dml": True,"Global.use_cls": False,
@@ -232,7 +230,6 @@ class ActiveWindowOCRText:
                 except Exception as e:
                     logger.warning(f"[OCRText] GPU detected, but DirectML failed to load: {e}")
             else:
-                # print('DmlExecutionProvider not found')
                 logger.warning(f"[OCRText] Cannot find DmlExecutionProvider")
 
         # #  # --- Intel (OpenVINO) ---
